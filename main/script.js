@@ -3,14 +3,37 @@ function closeWindow(id) {
 }
 
 function openWindow(id) {
-    document.getElementById(id).style.display = 'flex';
-    document.querySelectorAll('.window').forEach(w => w.style.zIndex = 1);
-    document.getElementById(id).style.zIndex = 10;
+    const win = document.getElementById(id);
+    win.style.display = 'flex';
+    
+    document.querySelectorAll('.window').forEach(w => {
+        if (!w.classList.contains('pinned')) {
+            w.style.zIndex = 1;
+        }
+    });
+    
+    if (win.classList.contains('pinned')) {
+        win.style.zIndex = 999;
+    } else {
+        win.style.zIndex = 10;
+    }
 }
 
 function toggleStartMenu() {
     const menu = document.getElementById('start-menu');
     menu.classList.toggle('hidden');
+}
+
+function pinWindow(event, id) {
+    event.stopPropagation();
+    const win = document.getElementById(id);
+    win.classList.toggle('pinned');
+    
+    if (win.classList.contains('pinned')) {
+        win.style.zIndex = 999;
+    } else {
+        win.style.zIndex = 10;
+    }
 }
 
 document.querySelectorAll('.window').forEach(win => {
@@ -19,12 +42,21 @@ document.querySelectorAll('.window').forEach(win => {
     let offsetX, offsetY;
 
     titleBar.addEventListener('mousedown', (e) => {
+        if (e.target.classList.contains('pin-btn') || e.target.classList.contains('close-btn')) return;
+        
         isDragging = true;
         offsetX = e.clientX - win.offsetLeft;
         offsetY = e.clientY - win.offsetTop;
         
-        document.querySelectorAll('.window').forEach(w => w.style.zIndex = 1);
-        win.style.zIndex = 10;
+        document.querySelectorAll('.window').forEach(w => {
+            if (!w.classList.contains('pinned')) {
+                w.style.zIndex = 1;
+            }
+        });
+        
+        if (!win.classList.contains('pinned')) {
+            win.style.zIndex = 10;
+        }
     });
 
     document.addEventListener('mousemove', (e) => {

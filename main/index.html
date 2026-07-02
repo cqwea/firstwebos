@@ -12,11 +12,13 @@
         <div id="desktop-icons">
             <button class="icon-btn" onclick="openWindow('game-window')">Retro Game</button>
             <button class="icon-btn" onclick="openWindow('notes-window')">Notes App</button>
+            <button class="icon-btn" onclick="openWindow('browser-window')">Browser</button>
         </div>
 
         <div class="window" id="game-window" style="top: 80px; left: 100px; display: none;">
             <div class="title-bar">
                 <span class="title">Retro Game</span>
+                <button class="pin-btn" onclick="pinWindow(event, 'game-window')">📌</button>
                 <button class="close-btn" onclick="closeWindow('game-window')">X</button>
             </div>
             <div class="window-content">
@@ -27,36 +29,44 @@
         <div class="window" id="notes-window" style="top: 140px; left: 200px; display: none;">
             <div class="title-bar">
                 <span class="title">Notes App</span>
+                <button class="pin-btn" onclick="pinWindow(event, 'notes-window')">📌</button>
                 <button class="close-btn" onclick="closeWindow('notes-window')">X</button>
             </div>
             <div class="window-content">
                 <textarea class="notepad" placeholder="Type your logs or notes here..."></textarea>
             </div>
         </div>
+
+        <div class="window" id="browser-window" style="top: 200px; left: 300px; display: none;">
+            <div class="title-bar">
+                <span class="title">Web Browser</span>
+                <button class="pin-btn" onclick="pinWindow(event, 'browser-window')">📌</button>
+                <button class="close-btn" onclick="closeWindow('browser-window')">X</button>
+            </div>
+            <div class="window-content">
+                <iframe src="https://www.wolframalpha.com/widget/input.jsp" frameborder="0"></iframe>
+            </div>
+        </div>
     </div>
     
     <div id="taskbar">
         <button class="start-btn" onclick="toggleStartMenu()">OS</button>
-        <!-- Start Menu -->
         <div id="start-menu" class="hidden">
             <div class="start-menu-header">Applications</div>
             <div class="start-menu-items">
                 <button onclick="openWindow('game-window'); toggleStartMenu();">Retro Game</button>
-                <button onclick="openWindow('notes-window'); toggleStartMenu();"> Notes App</button>
+                <button onclick="openWindow('notes-window'); toggleStartMenu();">Notes App</button>
+                <button onclick="openWindow('browser-window'); toggleStartMenu();">Web Browser</button>
             </div>
         </div>
 
         <div class="dock-icons">
-            <button class="icon-btn" onclick="openWindow('game-window')"> Game</button>
-            <button class="icon-btn" onclick="openWindow('notes-window')"> Notes</button>
+            <button class="icon-btn" onclick="openWindow('game-window')">Game</button>
+            <button class="icon-btn" onclick="openWindow('notes-window')">Notes</button>
+            <button class="icon-btn" onclick="openWindow('browser-window')">Browser</button>
         </div>
     </div>
 
     <script src="script.js"></script>
 </body>
-
-<!-- made with love by cqwea (Ömer Aydın)-->
-<!-- will get updated -->
-<!--- peace --->
-<!-- 2026 -->
-</html> 
+</html>

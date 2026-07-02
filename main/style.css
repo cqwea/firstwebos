@@ -33,65 +33,114 @@ body, html {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: rgba(25, 25, 35, 0.6);
-    backdrop-filter: blur(5px);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
     color: white;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     padding: 10px;
-    border-radius: 8px;
+    border-radius: 12px;
     cursor: pointer;
     font-size: 12px;
     text-align: center;
     width: 90px;
     height: 75px;
     gap: 5px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    transition: background 0.2s, transform 0.1s;
 }
 
 #desktop-icons .icon-btn:hover {
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.02);
 }
 
 .window {
     position: absolute;
-    width: 500px;
-    height: 380px;
-    background: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    width: 550px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
     display: flex;
     flex-direction: column;
     overflow: hidden;
 }
 
 .title-bar {
-    background: #2c3e50;
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(5px);
     color: #ffffff;
-    padding: 10px 15px;
+    padding: 12px 15px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: move;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.pin-btn {
+    background: rgba(243, 156, 18, 0.3);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(243, 156, 18, 0.4);
+    color: rgb(245, 207, 94);
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: auto;
+    margin-right: 8px;
+    opacity: 0.8;
+    transition: background 0.2s;
+}
+
+.pin-btn:hover {
+    background: rgba(243, 156, 18, 0.5);
+}
+
+.window.pinned .pin-btn {
+    background: #d35400;
+    border-color: #e67e22;
+    color: #fff;
 }
 
 .close-btn {
-    background: #e74c3c;
-    border: none;
-    color: white;
+    background: rgba(231, 76, 60, 0.3);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    color: #ff9f93;
     padding: 4px 10px;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
     font-weight: bold;
+    transition: background 0.2s;
+}
+
+.close-btn:hover {
+    background: rgba(231, 76, 60, 0.6);
+    color: white;
 }
 
 .window-content {
     flex: 1;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.15);
     position: relative;
 }
 
 .window-content iframe {
     width: 100%;
     height: 100%;
+    background: transparent;
 }
 
 .notepad {
@@ -103,46 +152,61 @@ body, html {
     font-family: monospace;
     font-size: 14px;
     outline: none;
-    background: #fdf6e3;
-    color: #586e75;
+    background: rgba(253, 246, 227, 0.15);
+    color: #ffffff;
+    backdrop-filter: blur(5px);
+}
+
+.notepad::placeholder {
+    color: rgba(255, 255, 255, 0.5);
 }
 
 #taskbar {
     width: 100%;
     height: 50px;
-    background: rgba(20, 20, 30, 0.85);
-    backdrop-filter: blur(15px);
+    background: rgba(15, 15, 25, 0.4);
+    backdrop-filter: blur(25px) saturate(150%);
+    -webkit-backdrop-filter: blur(25px) saturate(150%);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
     display: flex;
     align-items: center;
     padding: 0 15px;
     position: absolute;
     bottom: 0;
-    z-index: 200;
+    z-index: 2000;
 }
 
 .start-btn {
-    background: #3498db;
-    color: white;
-    border: none;
+    background: rgba(52, 152, 219, 0.3);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(52, 152, 219, 0.4);
+    color: #e0f0ff;
     padding: 8px 18px;
     font-weight: bold;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
+    transition: background 0.2s;
+}
+
+.start-btn:hover {
+    background: rgba(52, 152, 219, 0.5);
 }
 
 #start-menu {
     position: absolute;
-    bottom: 55px;
+    bottom: 60px;
     left: 5px;
-    width: 250px;
-    height: auto;
-    background: #2c3e50;
-    border-radius: 10px;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.6);
+    width: 260px;
+    background: rgba(25, 35, 45, 0.55);
+    backdrop-filter: blur(20px) saturate(120%);
+    -webkit-backdrop-filter: blur(20px) saturate(120%);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    z-index: 300;
+    z-index: 3000;
 }
 
 #start-menu.hidden {
@@ -150,10 +214,11 @@ body, html {
 }
 
 .start-menu-header {
-    background: #34495e;
-    color: rgba(255,255,255,0.7);
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255,255,255,0.6);
     padding: 12px;
-    font-size: 12px;
+    font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -166,11 +231,12 @@ body, html {
     padding: 12px 15px;
     text-align: left;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13px;
+    transition: background 0.15s;
 }
 
 .start-menu-items button:hover {
-    background: #3498db;
+    background: rgba(52, 152, 219, 0.4);
 }
 
 .dock-icons {
@@ -180,15 +246,18 @@ body, html {
 }
 
 .dock-icons .icon-btn {
-    background: rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
     color: white;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 5px;
+    padding: 8px 16px;
+    border-radius: 8px;
     cursor: pointer;
     font-size: 13px;
+    transition: background 0.2s, transform 0.1s;
 }
 
 .dock-icons .icon-btn:hover {
-    background: rgba(255,255,255,0.2);
-}
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-2px);
+}   
