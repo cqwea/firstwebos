@@ -1,0 +1,194 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+#desktop {
+    width: 100%;
+    height: calc(100% - 50px);
+    background: url('background.jpg') no-repeat center center;
+    background-size: cover;
+    position: relative;
+    padding: 20px;
+}
+
+#desktop-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100px;
+}
+
+#desktop-icons .icon-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(25, 25, 35, 0.6);
+    backdrop-filter: blur(5px);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    text-align: center;
+    width: 90px;
+    height: 75px;
+    gap: 5px;
+}
+
+#desktop-icons .icon-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.window {
+    position: absolute;
+    width: 500px;
+    height: 380px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.title-bar {
+    background: #2c3e50;
+    color: #ffffff;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+}
+
+.close-btn {
+    background: #e74c3c;
+    border: none;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.window-content {
+    flex: 1;
+    background: #fff;
+    position: relative;
+}
+
+.window-content iframe {
+    width: 100%;
+    height: 100%;
+}
+
+.notepad {
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 15px;
+    resize: none;
+    font-family: monospace;
+    font-size: 14px;
+    outline: none;
+    background: #fdf6e3;
+    color: #586e75;
+}
+
+#taskbar {
+    width: 100%;
+    height: 50px;
+    background: rgba(20, 20, 30, 0.85);
+    backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    position: absolute;
+    bottom: 0;
+    z-index: 200;
+}
+
+.start-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#start-menu {
+    position: absolute;
+    bottom: 55px;
+    left: 5px;
+    width: 250px;
+    height: auto;
+    background: #2c3e50;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 300;
+}
+
+#start-menu.hidden {
+    display: none;
+}
+
+.start-menu-header {
+    background: #34495e;
+    color: rgba(255,255,255,0.7);
+    padding: 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.start-menu-items button {
+    width: 100%;
+    background: none;
+    border: none;
+    color: white;
+    padding: 12px 15px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.start-menu-items button:hover {
+    background: #3498db;
+}
+
+.dock-icons {
+    display: flex;
+    gap: 8px;
+    margin-left: 15px;
+}
+
+.dock-icons .icon-btn {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.dock-icons .icon-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
